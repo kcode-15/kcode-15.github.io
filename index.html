@@ -19,15 +19,15 @@
     <style>
       :root {
         color-scheme: light;
-        --ink: #202c29;
-        --muted: #64716b;
-        --paper: #f5f2e9;
-        --card: #fffdf8;
-        --line: #e5e0d4;
-        --green: #2e5b4d;
-        --green-dark: #23483d;
-        --orange: #d9774c;
-        --shadow: 0 18px 50px rgb(42 50 42 / 8%);
+        --ink: #2a241d;
+        --muted: #71695d;
+        --paper: #f1eadb;
+        --card: #fffaf0;
+        --line: #dfd3bc;
+        --green: #345747;
+        --green-dark: #263f35;
+        --orange: #b88642;
+        --shadow: 0 18px 50px rgb(42 35 25 / 10%);
       }
 
       * {
@@ -39,7 +39,7 @@
         min-height: 100vh;
         margin: 0;
         background:
-          radial-gradient(ellipse at 86% 7%, rgb(236 214 177 / 40%), transparent 32rem),
+          radial-gradient(ellipse at 86% 7%, rgb(198 157 93 / 20%), transparent 32rem),
           var(--paper);
         color: var(--ink);
         font-family:
@@ -66,7 +66,7 @@
         min-height: 84px;
         align-items: center;
         justify-content: space-between;
-        border-bottom: 1px solid rgb(32 44 41 / 10%);
+        border-bottom: 1px solid rgb(42 36 29 / 12%);
       }
 
       .wordmark {
@@ -85,8 +85,8 @@
         height: 34px;
         place-items: center;
         border-radius: 12px;
-        background: var(--green);
-        color: #fffdf8;
+        background: #2b382f;
+        color: #f5e8ca;
         font-family: Georgia, serif;
         font-size: 20px;
         font-weight: 400;
@@ -112,7 +112,9 @@
         padding: 28px 52px;
         border: 1px solid rgb(255 255 255 / 70%);
         border-radius: 28px;
-        background: #e8eee5;
+        background:
+          radial-gradient(ellipse at 83% 50%, rgb(201 164 101 / 17%), transparent 24rem),
+          linear-gradient(120deg, #202c28, #314c3f 78%, #3b5745);
         box-shadow: var(--shadow);
       }
 
@@ -127,7 +129,7 @@
         align-items: center;
         gap: 9px;
         margin: 0 0 20px;
-        color: var(--green);
+        color: #dec18d;
         font-size: 12px;
         font-weight: 750;
         letter-spacing: 0.13em;
@@ -158,14 +160,18 @@
       }
 
       h1 span {
-        color: var(--green);
+        color: #e2bd78;
         font-style: italic;
+      }
+
+      .hero h1 {
+        color: #fff8e9;
       }
 
       .hero-description {
         max-width: 470px;
         margin-bottom: 28px;
-        color: #53635b;
+        color: #d1d6c9;
         font-size: 16px;
         line-height: 1.7;
       }
@@ -177,8 +183,8 @@
         gap: 10px;
         padding: 0 18px;
         border-radius: 999px;
-        background: var(--green);
-        color: white;
+        background: #dfbd7d;
+        color: #28251e;
         font-size: 14px;
         font-weight: 700;
         text-decoration: none;
@@ -189,7 +195,7 @@
 
       .hero-link:hover {
         transform: translateY(-2px);
-        background: var(--green-dark);
+        background: #f0d7a2;
       }
 
       .hero-link svg,
@@ -210,7 +216,7 @@
       .hero-art::before,
       .hero-art::after {
         position: absolute;
-        border: 1px solid rgb(46 91 77 / 20%);
+        border: 1px solid rgb(234 211 166 / 32%);
         border-radius: 50%;
         content: "";
       }
@@ -234,8 +240,8 @@
         width: 42px;
         height: 42px;
         border-radius: 50%;
-        background: #e7a46d;
-        box-shadow: 0 0 0 9px rgb(231 164 109 / 15%);
+        background: #dbb268;
+        box-shadow: 0 0 0 9px rgb(219 178 104 / 15%);
       }
 
       .hero-monogram {
@@ -243,11 +249,11 @@
         width: 128px;
         height: 128px;
         place-items: center;
-        border: 1px solid rgb(255 255 255 / 50%);
+        border: 1px solid rgb(255 248 233 / 45%);
         border-radius: 38px;
-        background: var(--green);
-        box-shadow: 0 18px 35px rgb(35 72 61 / 20%);
-        color: #fffdf8;
+        background: linear-gradient(145deg, #97733f, #604d31);
+        box-shadow: 0 18px 35px rgb(15 21 18 / 30%);
+        color: #fff4dc;
         font-family: Georgia, serif;
         font-size: 66px;
         transform: rotate(-7deg);
@@ -322,6 +328,97 @@
         --accent: #9a6534;
       }
 
+      .dungeon-popup {
+        position: fixed;
+        z-index: 5;
+        right: 24px;
+        bottom: 24px;
+        display: flex;
+        width: min(390px, calc(100% - 32px));
+        align-items: center;
+        gap: 14px;
+        padding: 17px 18px;
+        border: 1px solid rgb(255 246 221 / 16%);
+        border-radius: 18px;
+        background: #202c28;
+        box-shadow: 0 18px 55px rgb(25 27 23 / 28%);
+        color: #fff8e9;
+        animation: popup-in 260ms ease-out both;
+      }
+
+      .dungeon-popup[hidden] {
+        display: none;
+      }
+
+      .popup-sigil {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        flex: 0 0 auto;
+        place-items: center;
+        border: 1px solid rgb(226 189 120 / 45%);
+        border-radius: 14px;
+        color: #e2bd78;
+        font-family: Georgia, serif;
+        font-size: 23px;
+      }
+
+      .popup-copy {
+        min-width: 0;
+        flex: 1;
+      }
+
+      .popup-copy strong {
+        display: block;
+        margin-bottom: 3px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 16px;
+        font-weight: 500;
+      }
+
+      .popup-copy a {
+        color: #e2bd78;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .popup-copy a:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .popup-close {
+        display: grid;
+        width: 32px;
+        height: 32px;
+        flex: 0 0 auto;
+        place-items: center;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        color: #d9d3c7;
+        cursor: pointer;
+        font: inherit;
+        font-size: 21px;
+      }
+
+      .popup-close:hover {
+        background: rgb(255 255 255 / 10%);
+        color: white;
+      }
+
+      @keyframes popup-in {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
       .card-topline {
         display: flex;
         width: 100%;
@@ -381,7 +478,7 @@
         justify-content: space-between;
         gap: 16px;
         padding: 21px 0 28px;
-        border-top: 1px solid rgb(32 44 41 / 10%);
+        border-top: 1px solid rgb(42 36 29 / 12%);
         color: var(--muted);
         font-size: 12px;
       }
@@ -470,6 +567,12 @@
           min-height: 190px;
           padding: 21px;
         }
+
+        .dungeon-popup {
+          right: 12px;
+          bottom: 12px;
+          width: calc(100% - 24px);
+        }
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -478,6 +581,7 @@
         *::after {
           scroll-behavior: auto !important;
           transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
         }
       }
     </style>
@@ -489,21 +593,25 @@
           <span class="wordmark-mark" aria-hidden="true">K</span>
           <span>K's corner</span>
         </a>
-        <span class="topbar-note">A little corner of the internet</span>
+        <span class="topbar-note">A little corner of the realm</span>
       </header>
 
       <main>
         <section class="hero" aria-labelledby="welcome-title">
           <div class="hero-copy">
-            <p class="eyebrow">Welcome, come on in</p>
-            <h1 id="welcome-title">Things I make, <span>cook,</span> and keep.</h1>
+            <p class="eyebrow">K's personal homepage</p>
+            <h1 id="welcome-title">Welcome, <span>traveler.</span></h1>
             <p class="hero-description">
-              A home for the projects and little obsessions I love sharing—from
-              3D prints and recipes to journaling and adventures around a
-              tabletop.
+              This is my little corner of the realm: home to Dungeonsmith, plus
+              the things I make, cook, and write along the way.
             </p>
-            <a class="hero-link" href="#my-projects">
-              Explore my projects
+            <a
+              class="hero-link"
+              href="https://kcode-15.github.io/Dungeonsmith/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Enter Dungeonsmith
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
@@ -518,8 +626,8 @@
         <section id="my-projects" aria-labelledby="projects-title">
           <div class="section-heading">
             <div>
-              <h2 id="projects-title">Made with curiosity</h2>
-              <p>Pick a door and see where it takes you.</p>
+              <h2 id="projects-title">Other things in my corner</h2>
+              <p>More projects from outside the campaign.</p>
             </div>
           </div>
 
@@ -595,29 +703,6 @@
               <p>A small space to pause, reflect, and capture a day at a time.</p>
             </a>
 
-            <a
-              class="project-card dungeonsmith"
-              href="https://kcode-15.github.io/Dungeonsmith/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span class="card-topline">
-                <span class="card-icon">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 3 14.2 9.8 21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3Z" />
-                    <path d="m19 3 .7 2.3L22 6l-2.3.7L19 9l-.7-2.3L16 6l2.3-.7L19 3Z" />
-                  </svg>
-                </span>
-                <span class="card-arrow">
-                  Visit Dungeonsmith
-                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                </span>
-              </span>
-              <h3>Dungeonsmith</h3>
-              <p>An online tabletop for shared maps, campaign rooms, and play.</p>
-            </a>
           </div>
         </section>
       </main>
@@ -627,5 +712,20 @@
         <a href="https://kcode-15.github.io/">kcode-15.github.io</a>
       </footer>
     </div>
+    <aside class="dungeon-popup" id="dungeon-popup" aria-label="Dungeonsmith">
+      <span class="popup-sigil" aria-hidden="true">✦</span>
+      <span class="popup-copy">
+        <strong>Looking for Dungeonsmith?</strong>
+        <a href="https://kcode-15.github.io/Dungeonsmith/" target="_blank" rel="noopener noreferrer">
+          Your next adventure is this way →
+        </a>
+      </span>
+      <button class="popup-close" type="button" aria-label="Dismiss Dungeonsmith banner">×</button>
+    </aside>
+    <script>
+      document.querySelector(".popup-close").addEventListener("click", () => {
+        document.getElementById("dungeon-popup").hidden = true;
+      });
+    </script>
   </body>
 </html>
